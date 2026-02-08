@@ -1,0 +1,767 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Jyoti...💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@600;700&family=Sacramento&family=Special+Elite&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  width:100vw;
+  height:100vh;
+  overflow:hidden;
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(135deg,#ff9ecf,#ffc3e6);
+}
+body.screen2-active{
+  overflow:auto;
+}
+
+/* 🎉 CONFETTI */
+.confetti {
+  position: fixed;
+  width: 10px;
+  height: 14px;
+  background: red;
+ top: 65%;
+left: 50%;
+  pointer-events: none;
+  animation: confettiFall 2.6s ease-out forwards;
+  z-index: 200; /* ABOVE EVERYTHING */
+}
+@keyframes scrollUp{
+  0%{
+    transform: translateY(0);
+  }
+  100%{
+    transform: translateY(-50%);
+  }
+}
+@keyframes confettiFall {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--x), var(--y)) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* SCREENS */
+.screen{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  z-index:1;
+}
+#screen1,
+#missed{
+  position:absolute;
+  inset:0;
+  z-index:10;
+}
+
+#screen1{
+  padding-bottom:120px;
+  background:linear-gradient(
+    135deg,
+    #e7548f,   /* darker pink */
+    #f07bb2    /* soft deep pink */
+  );
+}
+/* 🌌 Screen 1 – richer purple-pink cinematic tone */
+#screen1{
+  background: linear-gradient(135deg, #c94a8a, #a23ccf);
+}
+
+/* TEXT */
+h1{
+  font-family:'Pacifico',cursive;
+  font-size:72px;
+  color:#7a003c;
+  text-align:center;
+}
+
+p{
+  font-size:36px;
+  font-weight:700;
+  color:#6b0033;
+  text-align:center;
+  margin-top:12px;
+}
+/* 💖 TEXT HIGHLIGHT CARD (SAFE – DOES NOT TOUCH GIFS) */
+.text-card{
+  background:rgba(255,255,255,0.35);
+  backdrop-filter: blur(14px);
+  border-radius:32px;
+  padding:40px 55px;
+  border:2px solid rgba(255,255,255,0.65);
+  box-shadow:0 25px 50px rgba(0,0,0,0.25);
+  max-width:900px;
+  text-align:center;
+  z-index:10;
+
+  margin-bottom:70px; }
+
+
+/* BUTTONS */
+button{
+  position:fixed;
+  width:180px;
+  height:75px;
+  border-radius:50px;
+  border:none;
+  font-size:26px;
+  cursor:pointer;
+  transition:left 0.9s ease, top 0.9s ease, transform 0.7s ease;
+}
+
+#yes{
+  background:#ff2f92;
+  color:white;
+  left:calc(50% - 200px);
+  top:72%;
+  z-index:10;
+}
+#no{
+  background:white;
+  color:#ff2f92;
+  left:calc(50% + 30px);
+  top:72%;
+  z-index:30;
+}
+
+/* SCREEN 1 GIFS */
+.page1-gif{
+  position:fixed;
+  width:200px;
+  border-radius:20px;
+  display:none;
+  z-index:25;
+}
+
+/* MIDDLE SLIDE */
+#missed{
+  display:none;
+  z-index:20;
+}
+
+/* SCREEN 2 *//* SCREEN 2 */
+#screen2{
+  display:none;
+  position:absolute;
+  inset:0;
+  overflow-y:auto;
+  justify-content:flex-start;
+  align-items:center;
+  background:#ff2f92;
+  padding:60px 20px;
+}
+#screen2{
+  justify-content:flex-start;
+}
+
+#screen1{ z-index:2; }
+#screen2{ z-index:5; }
+#musicBtn{
+  position:absolute;
+  top:20px;
+  right:20px;
+  font-size:28px;
+  background:white;
+  border:none;
+  border-radius:50%;
+  width:55px;
+  height:55px;
+  cursor:pointer;
+  box-shadow:0 8px 20px rgba(0,0,0,0.3);
+}
+
+#giftOverlay{
+  z-index:100;
+}
+
+#screen2 h1{font-size:62px;}
+#screen2 p{font-size:32px;}
+
+.gifs{
+  display:flex;
+  gap:35px;
+  margin:40px 0;
+  flex-wrap:wrap;
+  justify-content:center;
+
+  position:relative;
+  z-index:5;
+}
+.gifs{
+  margin-top:10px;
+  margin-bottom:30px;
+}
+
+.gifs img{
+  width:300px;
+  border-radius:22px;
+}
+.gift-popup{
+  pointer-events: auto;
+}
+
+.scroll-text{
+  animation: bounce 1.8s infinite;
+}
+
+@keyframes bounce{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(10px);}
+}
+.scroll-text{
+  font-size:26px;
+  margin:35px 0 25px;
+  font-weight:700;
+  color:#7a003c;
+  text-align:center;
+  animation:bounce 1.6s infinite;
+}
+
+
+.gift-box{
+  animation:giftPulse 3s ease-in-out infinite;
+}
+
+
+/* 🎁 GIFT BOX */
+
+/* 💓 SLOW PULSE */
+@keyframes giftPulse{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.06);}
+  100%{transform:scale(1);}
+}
+
+/* 🤏 SUBTLE SHAKE */
+@keyframes giftShake{
+  0%{transform:rotate(0deg);}
+  25%{transform:rotate(2deg);}
+  50%{transform:rotate(-2deg);}
+  75%{transform:rotate(1deg);}
+  100%{transform:rotate(0deg);}
+}
+
+/* 🎯 HOVER EFFECT */
+.gift-box:hover{
+  animation:giftPulse 3s ease-in-out infinite, giftShake 0.35s ease-in-out;
+}
+
+
+/* 🎁 GIFT OVERLAY (DARKER BLUR) */
+
+/* 🎁 GIFT OVERLAY (PERFECT – FROM CODE 2) */
+#giftOverlay{
+  position:fixed;
+  inset:0;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  background:rgba(0,0,0,0.45);
+  backdrop-filter:blur(14px);
+  z-index:100;
+}
+
+/* 🎁 GIFT POPUP (PERFECT – FROM CODE 2) */
+.gift-popup{
+  width:80%;
+  max-width:1000px;
+  height:70%;
+  background:linear-gradient(135deg,#ff9ecf,#ffc3e6);
+  border-radius:30px;
+  display:flex;
+  padding:30px;
+  gap:30px;
+}
+
+/* LEFT – POLAROIDS */
+.polaroid-container{
+  width:45%;
+  overflow:hidden;
+  position:relative;
+}
+
+.polaroid-track{
+  display:flex;
+  flex-direction:column;
+  gap:30px;
+  animation:scrollUp 14.4s linear infinite; /* 🔥 1.25x faster */
+}
+
+.polaroid-track img:nth-child(even){
+  transform:rotate(2deg);
+}
+
+.polaroid::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border:1px solid rgba(0,0,0,0.05);
+  pointer-events:none;
+}
+
+/* RIGHT – LETTER */
+.gift-letter{
+  width:55%;
+  font-size:26px;
+  color:#6b0033;
+  display:flex;
+  align-items:center;
+}
+/* 🎁 GIFT BOX */
+.gift-box{
+margin:40px auto 20px;
+  width:220px;
+  height:220px;
+  border-radius:50%;
+  background:#c2186a;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  box-shadow:0 25px 45px rgba(0,0,0,0.4);
+  animation:giftPulse 3s ease-in-out infinite;
+}
+
+/* 🎁 GIFT ICON */
+.gift-icon{
+  width:150px;
+  height:150px;
+  object-fit:contain;
+  filter: drop-shadow(0 0 18px rgba(255,255,255,0.6));
+}
+
+.gift-popup{
+  overflow: hidden;   /* 🔥 IMPORTANT */
+}
+
+/* 💓 PULSE */
+@keyframes giftPulse{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.06);}
+  100%{transform:scale(1);}
+}
+
+/* 🤏 SHAKE */
+@keyframes giftShake{
+  0%{transform:rotate(0deg);}
+  25%{transform:rotate(2deg);}
+  50%{transform:rotate(-2deg);}
+  75%{transform:rotate(1deg);}
+  100%{transform:rotate(0deg);}
+}
+/* 💕 DREAMY FLOATING EMOJIS – FIXED & SMOOTH */
+.emoji{
+  position: fixed;
+  bottom: -50px;
+  font-size: 36px;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 1;
+  animation: dreamyFloat 9s linear forwards;
+}
+@keyframes dreamyFloat{
+  0%{
+    transform: translateY(0) translateX(0) scale(0.9);
+    opacity: 1;
+  }
+  12%{
+    opacity: 1;
+  }
+  100%{
+    transform: translateY(-120vh) translateX(var(--drift)) scale(1.25);
+    opacity: 0;
+  }
+}
+
+#screen2 .scroll-text{
+  margin-top:40px;
+  margin-bottom:35px;
+  font-weight:700;
+}
+/* SIDE SCROLL INDICATORS – CLEAN & ELEGANT */
+/* SIDE SCROLL INDICATORS – FIXED */
+/* 🖼️ POLAROID WRAPPER */
+.polaroid{
+  background:#fff;
+  padding:14px 14px 36px;
+  border-radius:6px;
+  box-shadow:0 14px 30px rgba(0,0,0,0.28);
+  width:260px;
+  transform:rotate(-2deg);
+  position:relative;
+}
+
+.polaroid:nth-child(even){
+  transform:rotate(2deg);
+}
+
+/* 📸 IMAGE */
+.polaroid img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+  border-radius:4px;
+}
+
+/* ✍️ HANDWRITTEN DATE */
+.polaroid .date{
+  font-family:'Sacramento', cursive;
+  font-size:22px;
+  color:#6b0035;
+  margin-top:8px;
+  text-align:center;
+  letter-spacing:1px;
+  opacity:0.9;
+}
+
+/* ✨ SOFT HOVER LIFE */
+.polaroid:hover{
+  transform:scale(1.05) rotate(0deg);
+  box-shadow:0 18px 40px rgba(0,0,0,0.35);
+}
+
+/* 🎞️ FILM GRAIN */
+.gift-popup::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:url("https://grainy-gradients.vercel.app/noise.svg");
+  opacity:0.12;
+  pointer-events:none;
+}
+/* 🔊 SPEAKER BUTTON */
+#speaker{
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  font-size: 34px;
+  background: rgba(255,255,255,0.9);
+  padding: 14px 18px;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 12px 25px rgba(0,0,0,0.35);
+  z-index: 9999;
+  display: none;
+  transition: transform 0.3s ease;
+}
+#speaker:hover{
+  transform: scale(1.1);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SCREEN 1 -->
+<div id="screen1" class="screen">
+  <div class="text-card">
+    <h1>Jyoti 💖</h1>
+    <p>मेरी बनोगी क्या - forever Valentine?</p>
+  </div>
+</div>
+
+
+<button id="yes">YES 💕</button>
+<button id="no">NO 😭</button>
+
+<!-- SCREEN 1 GIFS -->
+<img class="page1-gif" id="gif1" style="top:6%;left:6%;" src="https://i.pinimg.com/originals/6b/73/ec/6b73ecba18e321002e74786ee2d1cf41.gif">
+<img class="page1-gif" id="gif2" style="bottom:6%;right:6%;" src="https://media.tenor.com/DvWwqDSpr3MAAAAm/mochi-peach.webp">
+<img class="page1-gif" id="gif3" style="bottom:10%;left:8%;" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSuZaK9HXjYvaK39GLzBr2-ArCf1ry3lLlvGA&s">
+<img class="page1-gif" id="gif4" style="top:10%;right:8%;" src="https://media0.giphy.com/media/bcqAMUTUHoLDy/200w.gif">
+
+<!-- MIDDLE SLIDE -->
+<div id="missed" class="screen">
+  <h1>OOPS 😭</h1>
+  <p>YOU MISSED IT!!!</p>
+</div>
+
+<div id="screen2" class="screen">
+
+  <h1>💖 Yayyy Jyoti 💖</h1>
+<p>✨ I knew it was a YES!!! ✨</p>
+<p>💕 And that’s the best decision you’ve ever made!!! 💕</p>
+<p>😘💋💖I LOVE YOU MOREEE!!! 💖💋😘</p>
+
+
+
+
+  <div class="gifs">
+    <img src="https://media.giphy.com/media/3oz8xIsloV7zOmt81G/giphy.gif">
+    <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif">
+    <img src="https://media.giphy.com/media/l4FGpP4lxGGgK5CBW/giphy.gif">
+  </div>
+<div class="scroll-text">⬇️ Scroll down for a surprise ⬇️</div>
+
+  <div class="gift-box" onclick="openGift()">
+  <img src="https://cdn-icons-png.flaticon.com/512/4402/4402349.png"
+       class="gift-icon">
+</div>
+
+
+</div>
+
+<!-- 🎁 GIFT OVERLAY -->
+<div id="giftOverlay" onclick="closeGift(event)">
+  <div class="gift-popup">
+
+    <div class="polaroid-container">
+      <div class="polaroid-track">
+
+   <div class="polaroid">
+  <img src="p1.jpg">
+  <div class="date">07 / 02 / 2020</div>
+</div>
+
+<div class="polaroid">
+  <img src="p2.jpg">
+  <div class="date">08 / 10 / 2020</div>
+</div>
+
+<div class="polaroid">
+  <img src="p3.jpg">
+  <div class="date">12 / 04 / 2021</div>
+</div>
+
+<div class="polaroid">
+  <img src="p4.jpg">
+  <div class="date">04 / 06 / 2025</div>
+</div>
+
+<div class="polaroid">
+  <img src="p5.jpg">
+  <div class="date">23 / 12 / 2025</div>
+</div>
+
+<!-- 🔁 DUPLICATE SET -->
+<div class="polaroid">
+  <img src="p1.jpg">
+  <div class="date">07 / 02 / 2020</div>
+</div>
+
+<div class="polaroid">
+  <img src="p2.jpg">
+  <div class="date">08 / 10 / 2020</div>
+</div>
+
+<div class="polaroid">
+  <img src="p3.jpg">
+  <div class="date">12 / 04 / 2021</div>
+</div>
+
+<div class="polaroid">
+  <img src="p4.jpg">
+  <div class="date">04 / 06 / 2025</div>
+</div>
+
+<div class="polaroid">
+  <img src="p5.jpg">
+  <div class="date">23 / 12 / 2025</div>
+</div>
+
+
+
+  </div>
+</div>
+
+<div class="gift-letter">
+      Dear Boo..❤️<br><br>
+      “I love you, boo. You’ve been my favourite from day one, and you always will be till the very end. I’m sorry for the times I hurt you and for the fights we had. My love for you has only grown stronger. There are endless reasons to love you, but the biggest one is simply you. Thank you for always being there for me, boo.”
+    </div>
+
+  </div>
+</div>
+
+<script>
+/* 💖 DREAMY REEL-STYLE FLOATING HEARTS */
+const dreamyEmojis = ["💗","💕","💖","💞","💋","😘","😍","💘"];
+
+function spawnDreamyEmoji(){
+  const e = document.createElement("div");
+  e.className = "emoji";
+  e.innerText = dreamyEmojis[Math.floor(Math.random() * dreamyEmojis.length)];
+
+  e.style.left = Math.random() * 96 + "vw";
+  e.style.setProperty("--drift", (Math.random() * 80 - 40) + "px");
+
+  document.body.appendChild(e);
+  setTimeout(() => e.remove(), 10000);
+}
+
+/* smooth spawn rate – NO lag */
+setInterval(spawnDreamyEmoji, 550);
+/* 🎉 CONFETTI EXPLOSION */
+function confettiExplosion() {
+  const colors = ["#ff2f92", "#ffd166", "#06d6a0", "#118ab2", "#ef476f"];
+
+  for (let i = 0; i < 120; i++) {
+    const c = document.createElement("div");
+    c.className = "confetti";
+    c.style.background = colors[Math.floor(Math.random() * colors.length)];
+
+    const angle = Math.random() * 2 * Math.PI;
+    const distance = Math.random() * 420 + 120;
+
+    c.style.setProperty("--x", Math.cos(angle) * distance + "px");
+    c.style.setProperty("--y", Math.sin(angle) * distance + "px");
+
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 2600);
+  }
+}
+
+/* LOGIC */
+let moves=0;
+const maxMoves=10;
+const yes=document.getElementById("yes");
+const no=document.getElementById("no");
+const gifs = [
+  document.getElementById("gif1"),
+  document.getElementById("gif2"),
+  document.getElementById("gif3"),
+  document.getElementById("gif4")
+];
+
+function moveNo(){
+  if (moves >= maxMoves) return;
+
+  const margin = 20;
+
+  const maxX = window.innerWidth - no.offsetWidth - margin;
+  const maxY = window.innerHeight - no.offsetHeight - margin;
+
+  const x = Math.random() * maxX;
+  const y = Math.random() * maxY;
+
+  // ✅ MOVE USING LEFT / TOP (SCREEN SAFE)
+  no.style.left = x + "px";
+  no.style.top  = y + "px";
+
+  moves++;
+
+    yes.style.transform=`scale(${1+(moves/maxMoves)*15})`;
+
+  if(moves === 2) gifs[0].style.display = "block";
+  if(moves === 4) gifs[1].style.display = "block";
+  if(moves === 6) gifs[2].style.display = "block";
+  if(moves === 8) gifs[3].style.display = "block";
+
+  if (moves === 10) {
+  document.getElementById("screen1").style.display = "none";
+  document.getElementById("missed").style.display = "flex";
+  no.style.display = "none";
+}
+
+}
+
+no.addEventListener("mouseenter",moveNo);
+no.addEventListener("click",moveNo);
+yes.addEventListener("click", (e) => {
+  e.stopPropagation(); // 🔥 VERY IMPORTANT
+
+  // hide screen 1 & middle slide
+  document.getElementById("screen1").style.display = "none";
+  document.getElementById("missed").style.display = "none";
+
+  // hide gifs from screen 1
+  gifs.forEach(g => g.style.display = "none");
+
+  // show screen 2
+  document.getElementById("screen2").style.display = "flex";
+  document.body.classList.add("screen2-active");
+
+  // hide buttons
+  yes.style.display = "none";
+  no.style.display = "none";
+yes.style.pointerEvents = "auto";
+no.style.pointerEvents = "auto";
+
+});
+
+document.body.addEventListener("click",()=>{
+  if(moves>=10){
+    gifs.forEach(g=>g.style.display="none");
+    document.getElementById("screen1").style.display="none";
+    document.getElementById("missed").style.display="none";
+    document.getElementById("screen2").style.display="flex";
+    document.body.classList.add("screen2-active");
+
+    yes.style.display="none";   // ✅ MOVE HERE
+    no.style.display="none";    // ✅ MOVE HERE
+  }
+});
+
+
+
+
+
+
+function closeGift(e){
+  if(e.target.id==="giftOverlay"){
+    document.getElementById("giftOverlay").style.display="none";
+  }
+}
+
+/* 🎁 GIFT */
+function openGift(){
+  document.getElementById("giftOverlay").style.display = "flex";
+  confettiExplosion();
+
+  // show speaker only after gift opens
+  speaker.style.display = "block";
+
+  // start music ON USER CLICK
+  toggleSound();
+}
+
+function closeGift(e){
+  if(e.target.id === "giftOverlay"){
+    document.getElementById("giftOverlay").style.display = "none";
+    loveSong.pause();
+    speaker.innerText = "🔇";
+  }
+}
+/* 🔊 VOLUME BUTTON — FINAL FIX (SAFE) */
+const loveSong = document.getElementById("loveSong");
+const speaker = document.getElementById("speaker");
+
+function toggleSound(){
+  if (!loveSong) return;
+
+  if (loveSong.paused) {
+    loveSong.play().then(() => {
+      speaker.innerText = "🔊";
+    }).catch(() => {
+      console.log("Autoplay blocked until user click");
+    });
+  } else {
+    loveSong.pause();
+    speaker.innerText = "🔇";
+  }
+}
+
+</script>
+<!-- 🎵 LOVE SONG (HIDDEN, CROPPED) -->
+
+<!-- 🔊 SPEAKER BUTTON -->
+<div id="speaker" onclick="event.stopPropagation(); toggleSound();">🔇</div>
+<audio id="loveSong" src="love.mp3" preload="auto" playsinline></audio>
+
+
+</body>
+</html>
